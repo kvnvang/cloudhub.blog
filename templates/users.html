@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+    <h1>Users</h1>
+
+    <form action="{{ url_for('create_user') }}" method='post'>
+
+        <label for="username">Username:</label>
+
+        <input type="text" id="username" name="username" required>
+
+        <button type="submit">Add User</button>
+
+    </form>
+
+    <h3>All Users</h3>
+
+    <ul>
+        {% for user in users%}
+            <li>
+                <a href="{{ url_for('edit_user', id=user.id) }}">Edit</a>
+                {{ user.username }}
+                <form action="{{ url_for('delete_user', id=user.id) }}" method="post">
+                <button type="submit">Delete</button>
+                </form>
+            </li>
+        {% endfor %}
+    </ul>
+
+
+    {% endblock %}

@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+    <h1>{{ post.title }}</h1>
+
+    <p>Author: {{ post.user.username }}</p>
+
+    <p>{{ post.content }}</p>
+
+    <a href="{{ url_for('edit_post', id=post.id) }}">Edit Post</a>
+
+    <br><br>
+
+    <form action="{{ url_for('delete_post', id=post.id) }}" method="post">
+        <button type="submit">Delete Post</button>
+    </form>
+
+    <br>
+
+    <h3>Leave a comment</h3>
+
+    <form action="{{ url_for('create_comment', id=post.id) }}" method="post">
+
+        <label for="user_id" name="user_id">Username</label>
+        <select id="user_id" name="user_id" required>
+            {% for user in users %}
+                <option value="{{ user.id }}">{{ user.username }}</option>
+            {% endfor %}
+        </select>
+
+        <br><br>
+
+        <label for="title">Comment:</label>
+        <br>
+        <textarea id="title" name="title" required></textarea>
+
+        <br><br>
+
+        <button type="submit">Add Comment</button>
+
+    </form>
+
+    <hr>
+
+    <h3>Comments</h3>
+
+    {% for comment in post.comments %}
+
+        <p><strong>{{ comment.user.username }}</strong></p>
+
+        <p>{{ comment.title }}</p>
+
+        <a href="{{ url_for('edit_comment', id=comment.id) }}">Edit Comment</a>
+
+        <br><br>
+
+        <form action="{{ url_for('delete_comment', id=comment.id) }}" method="post">
+            <button type="submit">Delete comment</button>
+        </form>
+
+        <hr>
+
+    {% else %}
+
+        <p>No Comments</p>
+
+    {% endfor %}
+
+    <br>
+
+    <a href="{{ url_for('posts') }}">Back to Posts</a>
+
+{% endblock %}
